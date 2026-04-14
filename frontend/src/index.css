@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #0a0e27;
+  --bg-secondary: #151932;
+  --text-primary: #ffffff;
+  --text-secondary: #a8b2d1;
+  --primary-color: #00d4ff;
+  --accent-color: #ff6b6b;
+  --success-color: #00ff88;
+  --error-color: #ff4757;
+  --warning-color: #ffa502;
+  --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --gradient-secondary: linear-gradient(135deg, #00d4ff 0%, #090979 100%);
+}
+
+html, body {
+  @apply bg-background-primary text-white;
+  font-family: 'Inter', sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Form elements styling */
+input, textarea, select {
+  @apply bg-background-secondary text-white border border-dark-600 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all;
+}
+
+button {
+  @apply transition-all duration-200;
+}
+
+/* Main app container */
+.app-container {
+  @apply min-h-screen flex flex-col;
+}
+
+/* Card styling */
+.card {
+  @apply bg-background-secondary rounded-xl shadow-custom-dark p-6 transition-all hover:shadow-xl hover:scale-[1.02] border border-gray-700/50;
+}
+
+/* Gradient buttons */
+.btn-gradient {
+  @apply bg-gradient-to-r from-primary-500 to-primary-700 text-white font-medium px-6 py-3 rounded-lg transition-all hover:from-primary-600 hover:to-primary-800 hover:shadow-lg hover:scale-[1.05];
+}
+
+/* Glass effect */
+.glass-effect {
+  @apply bg-background-secondary/60 backdrop-blur-xl border border-gray-700/30;
+}
+
+/* Animated background */
+.animated-bg {
+  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Fix for dynamically loaded content */
+.dynamically-loaded {
+  @apply bg-background-primary text-white;
+}
+
+/* Ensure all dynamically generated UI elements have proper background */
+.modal-content,
+.dropdown-content,
+.popover-content,
+.tooltip,
+[data-loaded="dynamic"] {
+  @apply bg-background-secondary text-white;
+}
+
+/* Animation classes */
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.slide-up {
+  animation: slideUp 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Utility classes */
+.glass-effect {
+  @apply bg-background-secondary/80 backdrop-blur-md;
+}
+
+/* React Toastify custom styles */
+.Toastify__toast {
+  @apply bg-background-secondary text-white border border-gray-700;
+}
+
+.Toastify__progress-bar {
+  @apply bg-primary-500;
+}
+
+/* Custom checkbox and radio */
+input[type="checkbox"], input[type="radio"] {
+  @apply w-4 h-4 text-primary-600 bg-background-secondary border-gray-600 rounded focus:ring-primary-500 focus:ring-2;
+}
+
+/* Loading spinner */
+.spinner {
+  @apply animate-spin rounded-full border-2 border-gray-300 border-t-primary-500;
+}
